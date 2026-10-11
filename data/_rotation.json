@@ -1,6 +1,5 @@
 {
   "history": [
-    "burner",
     "statue",
     "inlay",
     "agarwood",
@@ -13,13 +12,14 @@
     "incense",
     "burner",
     "statue",
-    "inlay"
+    "inlay",
+    "agarwood"
   ],
-  "today_main": "inlay",
+  "today_main": "agarwood",
   "today_angles": [
-    "stand",
-    "handpiece",
-    "jewelrybox"
+    "jewelrybox",
+    "luodian",
+    "carving"
   ],
-  "date": "2026-10-11"
+  "date": "2026-10-12"
 }
