@@ -1,25 +1,26 @@
 {
-  "history": [
-    "inlay",
-    "agarwood",
-    "teaware",
-    "teaware",
-    "gift",
-    "bracelet",
-    "gift",
-    "gift",
-    "incense",
-    "burner",
-    "statue",
-    "inlay",
-    "agarwood",
-    "teaware"
-  ],
-  "today_main": "teaware",
-  "today_angles": [
-    "furniture",
-    "ruyi",
-    "jewelrybox"
-  ],
-  "date": "2026-10-13"
+ "history": [
+  "inlay",
+  "agarwood",
+  "teaware",
+  "teaware",
+  "gift",
+  "bracelet",
+  "gift",
+  "gift",
+  "incense",
+  "burner",
+  "statue",
+  "inlay",
+  "agarwood",
+  "teaware",
+  "teaware"
+ ],
+ "today_main": "gift",
+ "today_angles": [
+  "furniture",
+  "ruyi",
+  "jewelrybox"
+ ],
+ "date": "2026-10-14"
 }
