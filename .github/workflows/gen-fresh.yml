@@ -1,0 +1,29 @@
+name: gen-fresh
+
+on:
+  schedule:
+    # UTC 22:00 = 北京时间次日 06:00，生成当天内容（含当天实时热点/财经）
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: '目标日期 YYYY-MM-DD（默认北京今天）'
+        required: false
+        default: ''
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TZ: Asia/Shanghai
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TARGET_DATE: ${{ github.event.inputs.target_date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 生成当天新鲜内容（零依赖 + 实时 RSS）
+        run: python .github/scripts/gen_fresh.py
