@@ -95,7 +95,7 @@ OR_BLOCKED = [                             # 不适合创意文案（内容安�
     "nvidia/nemotron-3.5-content-safety:free",
     "cohere/north-mini-code:free",
 ]
-OR_MAX_TRY = 12
+OR_MAX_TRY = 16
 
 
 def discover_free_models():
@@ -126,7 +126,7 @@ if PRIMARY_MODEL:
         MODELS.remove(PRIMARY_MODEL)
     MODELS.insert(0, PRIMARY_MODEL)
 # 逐次退避基数（秒），叠加随机抖动避免多模型同时重试被集体限流
-BACKOFF = [3, 6, 12]
+BACKOFF = [5, 12, 25, 45]
 # —— 备用通道：GitHub Models（已退役，见下）——
 # 注意：GitHub Models 已于 2026-07-30 退役，其 Azure Inference 端点
 # (models.inference.ai.azure.com) 现已 DNS 不可达（[Errno -2]）。保留定义仅供将来
@@ -267,7 +267,7 @@ def call_model(user):
     for pname, endpoint, key, models in providers:
         print("[info] 尝试通道: %s（%d 个模型）" % (pname, len(models)), flush=True)
         for model in models:
-            for attempt in range(3):
+            for attempt in range(4):
                 ok, res = _call_once(endpoint, key, model, user)
                 if ok:
                     print("[ok] %s 命中模型 %s" % (pname, model), flush=True)
@@ -578,7 +578,7 @@ def main():
         if not ok:
             failed.append(c["id"])
         if i < len(to_gen) - 1:
-            time.sleep(25)  # 分类间间隔，进一步避开免费档 RPM
+            time.sleep(35)  # 分类间间隔，进一步避开免费档 RPM
     print("All done.")
     if failed:
         # 有分类仅产出占位/无真实内容：以非零码退出，使 Actions 流水线标记失败并触发告警，
